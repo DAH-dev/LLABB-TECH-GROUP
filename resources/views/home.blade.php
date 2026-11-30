@@ -339,7 +339,7 @@
     </div>
 
     <!-- Client company section -->
-    <section class="client-companies container pt-8 pb-8">
+    <!-- <section class="client-companies container pt-8 pb-8">
         <div class="text-center mt-6 mb-6" 
             data-aos="fade-up" 
             data-aos-duration="600">
@@ -358,14 +358,14 @@
         </div>
     @endforeach
 </div>
-    </section>
+    </section> -->
 
     <!-- Main 3 -->
-    <div class="main d-flex-center pt-8 pb-8">
+    <!-- <div class="main d-flex-center pt-8 pb-8"> -->
         <!-- Main Content 3 -->
-        <div class="container main-content">
+        <!-- <div class="container main-content"> -->
             <!-- Pricing Plans section -->
-<section class="pricing-plants">
+<!-- <section class="pricing-plants">
     <div class="text-center pb-5"
         data-aos="fade-down"
         data-aos-duration="600"
@@ -409,9 +409,9 @@
             </div>
         @endforeach
     </div>
-</section>
-        </div>
-    </div>
+</section> -->
+        <!-- </div> -->
+    <!-- </div> -->
 
     <!-- Testimonials section -->
     <section class="testimonials container pt-8 pb-8">
