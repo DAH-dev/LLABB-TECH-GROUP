@@ -100,9 +100,11 @@
             <div class="team-grid">
                 @foreach ($teamMembers as $member)
                     <div class="member-card" data-aos="fade-up" data-aos-delay="0">
-                        <div class="member-photo">
-                            <img src="{{ $member->photo ? asset('assets/images/team/' . $member->photo) : asset('assets/images/testimonials/face-01.png') }}" alt="{{ $member->nom }}">
-                        </div>
+                        @if ($member->photo)
+                            <div class="member-photo">
+                                <img src="{{ asset('assets/images/team/' . $member->photo) }}" alt="{{ $member->nom }}">
+                            </div>
+                        @endif
                         <div class="member-body">
                             <span class="member-name">{{ $member->nom }}</span>
                             <span class="member-role">{{ $member->poste }}</span>
