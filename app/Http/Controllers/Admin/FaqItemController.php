@@ -28,6 +28,10 @@ class FaqItemController extends Controller
     {
         $validated = $this->validateFaq($request);
 
+        // Ordre facultatif : s'il est vide, la question est placée en dernier dans sa catégorie
+        $validated['ordre'] = $validated['ordre']
+            ?? ((int) FaqItem::where('categorie', $validated['categorie'])->max('ordre') + 1);
+
         FaqItem::create($validated);
 
         return redirect()->route('admin.faq.index')->with('success', 'Question ajoutée avec succès.');
@@ -43,6 +47,11 @@ class FaqItemController extends Controller
     public function update(Request $request, FaqItem $faq)
     {
         $validated = $this->validateFaq($request);
+
+        if ($validated['ordre'] === null) {
+            $validated['ordre'] = $faq->ordre
+                ?? ((int) FaqItem::where('categorie', $validated['categorie'])->max('ordre') + 1);
+        }
 
         $faq->update($validated);
 

@@ -197,6 +197,8 @@
         color: #ffffff;
     }
 
+    .faq-hidden { display: none !important; }
+
     /* Message vide */
     .faq-empty {
         display: none;
@@ -305,10 +307,9 @@
 
 @section('scripts')
 <script>
-document.addEventListener('DOMContentLoaded', function () {
-    var filterButtons = document.querySelectorAll('#faqFilters .faq-filter-btn');
-    var groups = document.querySelectorAll('.faq-group');
-    var items = document.querySelectorAll('.faq-item');
+(function () {
+    var filterBar = document.getElementById('faqFilters');
+    var accordion = document.getElementById('faqAccordion');
     var searchInput = document.getElementById('faqSearch');
     var empty = document.getElementById('faqEmpty');
     var activeFilter = 'all';
@@ -317,43 +318,41 @@ document.addEventListener('DOMContentLoaded', function () {
         var query = searchInput.value.trim().toLowerCase();
         var totalVisible = 0;
 
-        groups.forEach(function (group) {
+        accordion.querySelectorAll('.faq-group').forEach(function (group) {
             var groupMatches = activeFilter === 'all' || group.getAttribute('data-group') === activeFilter;
-            var groupVisibleCount = 0;
+            var count = 0;
 
             group.querySelectorAll('.faq-item').forEach(function (item) {
-                var questionText = item.querySelector('button').textContent.toLowerCase();
-                var answerText = item.querySelector('.faq-panel').textContent.toLowerCase();
-                var matchesQuery = query === '' || questionText.indexOf(query) !== -1 || answerText.indexOf(query) !== -1;
+                var matchesQuery = query === '' || item.textContent.toLowerCase().indexOf(query) !== -1;
                 var visible = groupMatches && matchesQuery;
-                item.hidden = !visible;
-                if (visible) groupVisibleCount++;
+                item.classList.toggle('faq-hidden', !visible);
+                if (visible) count++;
             });
 
-            group.hidden = groupVisibleCount === 0;
-            totalVisible += groupVisibleCount;
+            group.classList.toggle('faq-hidden', count === 0);
+            totalVisible += count;
         });
 
         empty.classList.toggle('show', totalVisible === 0);
     }
 
-    filterButtons.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            filterButtons.forEach(function (b) { b.classList.remove('active'); });
-            btn.classList.add('active');
-            activeFilter = btn.getAttribute('data-filter');
-            applyFilters();
-        });
+    filterBar.addEventListener('click', function (e) {
+        var btn = e.target.closest('.faq-filter-btn');
+        if (!btn) return;
+        filterBar.querySelectorAll('.faq-filter-btn').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        activeFilter = btn.getAttribute('data-filter');
+        applyFilters();
     });
 
     searchInput.addEventListener('input', applyFilters);
 
-    items.forEach(function (item) {
-        item.querySelector('button').addEventListener('click', function () {
-            var isOpen = item.getAttribute('data-open') === 'true';
-            item.setAttribute('data-open', isOpen ? 'false' : 'true');
-        });
+    accordion.addEventListener('click', function (e) {
+        var btn = e.target.closest('.faq-item > button');
+        if (!btn) return;
+        var item = btn.parentElement;
+        item.setAttribute('data-open', item.getAttribute('data-open') === 'true' ? 'false' : 'true');
     });
-});
+})();
 </script>
 @endsection
