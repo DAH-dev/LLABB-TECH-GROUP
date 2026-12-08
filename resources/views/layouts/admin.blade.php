@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Dashboard') - LLABB TECH GROUP</title>
+
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('assets/images/favicon-32.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('assets/images/favicon-180.png') }}">
+
     <style>
         :root {
             --admin-primary: #1e88e5;
@@ -32,11 +36,25 @@
             flex-shrink: 0;
         }
         .admin-sidebar .brand {
-            padding: 0 24px 24px;
-            font-weight: 700;
-            font-size: 1.1rem;
+            padding: 0 24px 20px;
             border-bottom: 1px solid rgba(255,255,255,0.1);
             margin-bottom: 16px;
+        }
+        .admin-sidebar .brand a { display: block; }
+        .admin-sidebar .brand img {
+            display: block;
+            height: 34px;
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
+        }
+        .admin-sidebar .brand .brand-sub {
+            display: block;
+            margin-top: 8px;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: rgba(255,255,255,0.55);
         }
         .admin-nav a {
             display: block;
@@ -119,7 +137,12 @@
 
     @auth
     <aside class="admin-sidebar">
-        <div class="brand">LLABB Dashboard</div>
+        <div class="brand">
+            <a href="{{ route('admin.dashboard') }}">
+                <img src="{{ asset('assets/images/logo-horizontal-negatif.png') }}" alt="LLABB TECH GROUP">
+            </a>
+            <span class="brand-sub">Dashboard</span>
+        </div>
         <nav class="admin-nav">
             <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">Tableau de bord</a>
 
@@ -129,11 +152,11 @@
             <a href="{{ route('admin.articles.index') }}" class="{{ request()->routeIs('admin.articles.*') ? 'active' : '' }}">Blog</a>
             <a href="{{ route('admin.nouvelles.index') }}" class="{{ request()->routeIs('admin.nouvelles.*') ? 'active' : '' }}">Nouvelles</a>
             <a href="{{ route('admin.team.index') }}" class="{{ request()->routeIs('admin.team.*') ? 'active' : '' }}">Équipe</a>
-            <a href="{{ route('admin.about.edit') }}" class="{{ request()->routeIs('admin.about.*') ? 'active' : '' }}">À propos</a>
-            <a href="{{ route('admin.valeurs.index') }}" class="{{ request()->routeIs('admin.valeurs.*') ? 'active' : '' }}">Valeurs</a>
             <a href="{{ route('admin.testimonials.index') }}" class="{{ request()->routeIs('admin.testimonials.*') ? 'active' : '' }}">Témoignages</a>
             <a href="{{ route('admin.pricing.index') }}" class="{{ request()->routeIs('admin.pricing.*') ? 'active' : '' }}">Tarifs</a>
             <a href="{{ route('admin.faq.index') }}" class="{{ request()->routeIs('admin.faq.*') ? 'active' : '' }}">FAQ</a>
+            <a href="{{ route('admin.about.edit') }}" class="{{ request()->routeIs('admin.about.*') ? 'active' : '' }}">Page À propos</a>
+            <a href="{{ route('admin.valeurs.index') }}" class="{{ request()->routeIs('admin.valeurs.*') ? 'active' : '' }}">Valeurs</a>
 
             <div class="section-title">Activité</div>
             <a href="{{ route('admin.rapports.index') }}" class="{{ request()->routeIs('admin.rapports.*') ? 'active' : '' }}">{{ in_array(auth()->user()->role, ['super_admin', 'admin']) ? 'Comptes rendus' : 'Mes comptes rendus' }}</a>

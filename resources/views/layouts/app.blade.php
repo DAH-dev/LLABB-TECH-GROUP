@@ -313,6 +313,7 @@
     line-clamp: 2;
     min-height: 0;
 }
+
     </style>
 </head>
 <body class="body-1">
